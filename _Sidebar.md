@@ -2,6 +2,7 @@
 * **Architecture**
   * [Composition Root & Shell](Architecture-Composition-Root)
   * [State & Store Slices](Architecture-State)
+  * [Live Hardening & the Watchdog](Architecture-Live-Hardening)
 * **Engine & Kernel**
   * [Kernel v1 Specification](Kernel-v1-Specification)
   * [RNG & Noise Modules](Engine-RNG-and-Noise)
