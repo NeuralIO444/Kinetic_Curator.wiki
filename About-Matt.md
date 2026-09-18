@@ -2,8 +2,8 @@
 
 <table>
 <tr>
-<td valign="top" width="220">
-<img src="about-matt-ciaglia.png" alt="Portrait of Matt C." width="200" />
+<td valign="top" width="270">
+<img src="about-matt-ciaglia.png" alt="Portrait of Matt C." width="250" />
 </td>
 <td valign="top">
 
