@@ -6,7 +6,8 @@ The UI presentation shell and the core calculation kernel stay decoupled: the sh
 
 - **Zero business logic.** The shell manages layout frames, zones, and panel mounting — no domain math, no store mutation code.
 - **Panel registry.** Panels are registered data-first via `PanelRegistry` (`id`, `title`, `icon`, `component`, `zone`). Adding a panel is one registry entry; the shell knows nothing about features.
-- **MasterBar.** The persistent top strip (not a registry panel) — pause/seed/quality controls, palette swatch editing, and live status pills (autosave, performance, mic).
+- **PaletteStrip.** The persistent top strip (not a registry panel) — palette chips, harmony, shuffle, save, and the VJ MIX crossfade slider.
+- **MasterBar.** The persistent bottom toolbar below the view (not a registry panel) — tape readout, FPS, budget, pause/seed/quality controls, and live status pills (autosave, performance, mic).
 - **CanvasPanel is the primary zone** — the live WebGL viewport. All capture (SNAP, REC, finals) reads real GPU pixels.
 
 ## The panels today

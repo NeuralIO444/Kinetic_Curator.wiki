@@ -26,12 +26,14 @@ The central thesis: **the governor is the curator.** Not a safety valve — a ta
 
 - **One WebGL renderer** — the live canvas runs the real GPU pipeline, so what you play is what renders. The old SVG live canvas is gone. 60fps is the bar.
 - **FX layers** — Photoshop-style adjustment layers: each one affects everything below it, and stacked FX compose honestly.
-- **ACCUM trails** — GPU accumulation with halation, bloom, and flow-advected echoes; audio-reactive glow; silence is a true no-op.
+- **ACCUM trails** — GPU accumulation at half-res on Retina with velocity smear; halation, mip-bloom, stipple diffusion, chromatic edge offset; flow-advected/smoke-curled trails and multi-tap echoes; audio-reactive glow; silence is a true no-op.
+- **VJ MIX** — palette chips recolor the live swarm and crossfade the running animation (0–8s dissolve, 0s cuts). Rapid clicks retarget the blend instead of flashing.
 - **Honest blur** — multipass GPU blur; radius 0 is provably a no-op, ceilings are real and shown.
 - **Davis engine** — beat arbiter (phrase / evolve / both), phrase loops, Evolve sets, morph transitions, phrase clock, continuous LFO life.
 - **Colour authoring** — full palette reveal, slot edit / locks, harmony schemes, user palette library.
 - **10 showcase presets** — palette + recipe + render proof each.
 - **Capture** — SNAP, RENDER FINAL (UNCAPPED), BATCH ×N, WebM REC (with ACCUM trails), project import/export, print desk on GPU readback.
+- **The chrome** — palette strip across the top (chips, harmony, shuffle, MIX); tape/status/performance bar below the view (tape readout, FPS, budget); KC-1 badge blooms on hover; the footer `?` is the single help entry.
 - **Hardened for live sets** — the governor sheds load in a documented order and keeps a diary of every decision; every shader is proven in CI before it ships.
 - **Taste system (Mac Studio)** — heavy thinking (taste training, semantic goldens, cost modeling) happens offline on Apple Silicon; the live instrument enforces from cheap exported artifacts. Bake heavy, evaluate cheap.
 
