@@ -1,17 +1,20 @@
 * [Home](Home)
+* **The Idea**
+  * [Manifesto & the Curator Engine](Philosophy-Manifesto)
+  * [MLX & the Mac Studio](MLX-Curator)
 * **Architecture**
   * [Composition Root & Shell](Architecture-Composition-Root)
   * [State & Store Slices](Architecture-State)
-  * [Live Hardening & the Watchdog](Architecture-Live-Hardening)
+  * [Live Hardening & the Governor](Architecture-Live-Hardening)
 * **Engine & Kernel**
   * [Kernel v1 Specification](Kernel-v1-Specification)
   * [RNG & Noise Modules](Engine-RNG-and-Noise)
 * **Domains**
-  * [Layout & Accumulation](Domain-Layout)
+  * [Layout & GPU Accumulation](Domain-Layout)
   * [Palette System](Domain-Palettes)
   * [Audio & Davis Engine](Domain-Audio-and-Davis)
 * **Development & Testing**
-  * [CI & Golden Fixtures](Testing-and-CI)
+  * [CI & the Hardened Backend](Testing-and-CI)
 * **Tutorials & Guides**
   * [Overview](Tutorials-Overview)
   * **1. Joshua Davis Homage**
