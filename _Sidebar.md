@@ -2,6 +2,7 @@
 * **The Idea**
   * [Manifesto & the Curator Engine](Philosophy-Manifesto)
   * [MLX & the Mac Studio](MLX-Curator)
+  * [About Matt](About-Matt)
 * **Architecture**
   * [Composition Root & Shell](Architecture-Composition-Root)
   * [State & Store Slices](Architecture-State)
