@@ -6,16 +6,17 @@
 * **Architecture**
   * [Composition Root & Shell](Architecture-Composition-Root)
   * [State & Store Slices](Architecture-State)
-  * [Live Hardening & the Governor](Architecture-Live-Hardening)
+  * [Live Hardening, Governor & Tape](Architecture-Live-Hardening)
 * **Engine & Kernel**
-  * [Kernel v1 Specification](Kernel-v1-Specification)
-  * [RNG & Noise Modules](Engine-RNG-and-Noise)
+  * [Engine Spine Roadmap](Engine-Spine-Roadmap)
+  * [Kernel Specification](Kernel-v1-Specification)
+  * [RNG, Noise & Wind Modules](Engine-RNG-and-Noise)
 * **Domains**
-  * [Layout & GPU Accumulation](Domain-Layout)
+  * [Layout, Patching & Accumulation](Domain-Layout)
   * [Palette System](Domain-Palettes)
-  * [Audio & Davis Engine](Domain-Audio-and-Davis)
+  * [Audio, Life & Davis Engine](Domain-Audio-and-Davis)
 * **Development & Testing**
-  * [CI & the Hardened Backend](Testing-and-CI)
+  * [Testing, Verification & CI](Testing-and-CI)
 * **Tutorials & Guides**
   * [Overview](Tutorials-Overview)
   * **1. Joshua Davis Homage**

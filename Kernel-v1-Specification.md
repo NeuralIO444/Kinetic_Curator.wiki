@@ -1,23 +1,55 @@
-# Kernel v1 Specification
+# Kernel Specification & Placement Engine
 
-The pure calculation kernel (`engine/kernel/`) handles deterministic math, layout distribution, and generative rules without any React dependency or UI side effects.
+The pure calculation kernel (`app/src/engine/kernel/` and `app/src/engine/`) coordinates deterministic mathematics, placement sampling, particle simulation, and asset attribution with zero UI dependencies or React side effects.
 
-## Specifications
+---
 
-- **Index-stable channel RNG.** Placement identity is locked: scale / rotation / alpha / asset / color for index `i` do not reshuffle when count or density changes. Density skips and attributes use isolated RNG channels (`dens` / `geo` / `attr` / `asset` / `color` / `noise` / `dyn`).
-- **Deterministic seeding.** Same seed → same composition, always. Seeds from 0.8 and earlier won't match pixel-for-pixel under 0.9 — re-curate favorites.
-- **Headless execution.** Built to run headless batch renders and test suites cleanly.
-- **Golden fixture:** `kernel.v1` (SHA-256 hash of canonical placement output, checked in CI).
+## 1. Principles of the Kernel
 
-## Kernel v2 (shipped internals)
+- **Channel-Isolated PRNG:** Placement identity is locked: index `i` receives stable scale, rotation, alpha, asset selection, and color regardless of overall count or density changes. Channel isolation ensures that tweaking noise offsets does not shuffle asset identities.
+- **Deterministic Seeding:** `(seed, seedOffsets, layoutParams)` always yields bit-identical compositions across runs.
+- **Headless Execution:** Pure JS and WebAssembly execution suitable for headless batch rendering, regression checks, and offline studio export.
+- **Golden Fixture Assertions:** CI verifies canonical SHA-256 hashes against `EXPECTED_HASH`, `EXPECTED_HASH_DISPLACEMENT`, `EXPECTED_HASH_STRATIFIED`, and `EXPECTED_HASH_NOISE_OFFSET` (`goldenPlacement.selfcheck.mjs`).
 
-The placement/swarm engine moved to **Structure-of-Arrays buffers** for higher particle counts:
+---
 
-- **SoA + staged eval (`buildPlacements.js`).** Geometry, displacement, attributes, asset bind, and color are separate cacheable stages — a per-frame effect (like audio-reactive scale) only re-runs the cheap attribute stage, not the whole pipeline. Geometry is skipped on pure life/modulation frames via a dirty-flag cache.
-- **`EvalContext` ABI (`engine/kernel/evalContext.js`).** A documented `evaluate(ctx)` adapter over the existing kernel — the entry point the WebGL consumer uses.
-- **Rust/WASM swarm bake.** The particle bake loop was rewritten in Rust and compiled to WASM (`engine/kernel/wasm/`), with the JS version as a fallback if WASM fails to load.
-- **Golden hash stays `kernel.v1`.** The v2 buffer layout and the WASM bake are internal optimizations, not placement-math changes.
+## 2. Staged Evaluation Pipeline (`engine/buildPlacements.js`)
 
-## Reproducibility
+To sustain 60 FPS under continuous modulation (audio swell, LFO life, slider springs), `buildPlacements.js` evaluates placements in discrete cached stages:
 
-**Full project JSON** (OUTPUT → ↓ PROJECT) is the reproducible unit: seed, palette, layout, enabled assets, weight overrides, quality, layers. Audio, LFO life, and Evolve are live-only and not part of deterministic stills. Quality caps clamp how many placements draw (per layer).
+1. **Stage A & B — Geometry & Displacement:**
+   - Evaluates base sampler coordinates and static fBm displacement.
+   - Cached via `geometrySignature` (mode, count, seed, jitter, density, zTiers, bleed, canvas size, caGrid, displacement, noiseFreq, noiseSpeed).
+   - Skipped entirely on pure attribute modulation frames.
+2. **Stage C — Attributes (Scale / Rotate / Alpha):**
+   - Pure arithmetic over unit ranges:
+     $$\text{scale} = s_0 + u_{\text{scale}} \times (s_1 - s_0)$$
+   - Evaluated every frame without touching geometry or hashing.
+   - **Float Particle Count (Spine E):** Supports non-integer particle counts; the fractional particle's alpha scales continuously ($p_{\alpha} \times \text{frac}$) for seamless spawn and death fades.
+3. **Stage D & E — Asset Binding & Color:**
+   - Evaluates stable weighted asset picks and palette strategy mappings.
+   - Cached via `bindSig` (active assets, palette, strategy, seed, seedOffsets).
+4. **Pool Hit Optimization:**
+   - When geometry and bind caches hit and overlap is active, the returned item pool is mutated in place, eliminating garbage collection pressure.
+
+---
+
+## 3. Particle System & Swarm Physics (`engine/particles.js`)
+
+Swarm and organism tracks execute a high-performance Structure-of-Arrays (SoA) physics integrator:
+- **Loop Clock & dt Integration (Spine A):** Updates integrate using true frame delta `dtSec` and loop-accumulated milliseconds `loopTimeMs` instead of `Date.now()`. Physics speed, turning rate, and damping remain invariant whether running at 30, 60, or variable refresh rates.
+- **Critically Damped Heading Springs (Spine C):** Particle rotation tracks velocity vectors via second-order exponential springs:
+  $$\lambda = 14 \times \text{lambdaScale} \times \text{dtSec}$$
+  Smoothed via the `motionSmoothing` knob without jitter or instantaneous angular snapping.
+- **Divergence-Free Curl Wind (Spine F):** Default wind for flock, murmuration, and mold uses `noise.curl2(...)`, preventing sink collapse and generating flowing ribbons under ACCUM.
+- **Organism Velocity Tracking (Spine F):** Organism items (`_organismItems()`) emit `vx` and `vy` on all body segments, wings, and radial fans, enabling HYPE tracks to act as real-time modulation sources for MOD patches.
+
+---
+
+## 4. Rust / WebAssembly Fast Path (`engine/kernel/bake/`)
+
+For offline still baking and batch export:
+- The cloud swarm simulation is compiled from Rust to WebAssembly (`swarmWasm.mjs`).
+- Evaluates at over $1.3\times$ native JS speed.
+- Verified in CI to maintain hard numeric parity ($< 10^{-12}$ position delta on step 1, $< 10^{-9}$ on step 10) against the pure JS engine.
+- Automatic scope gating falls back cleanly to the JS engine for organism modes, contact breeds, and live attractor interactions.

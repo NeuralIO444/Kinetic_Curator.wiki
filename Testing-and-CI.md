@@ -1,37 +1,46 @@
-# CI, Golden Fixtures & the Hardened Backend
+# Testing, Verification & CI Architecture
 
-Regression testing keeps the math stable; the hardened backend keeps the whole system trustworthy. This is the "learn" leg of the loop.
+Reliability in live performance demands absolute mathematical determinism and robust regression coverage. Every push to `main` must pass a comprehensive suite of headless selfchecks and visual parity validations.
 
-## The selfcheck suite (`npm run selfcheck`)
+---
 
-Plain `node`, no test framework — dozens of `*.selfcheck.mjs` files covering the kernel, state slices, engine, and GL pipeline, run in CI on every PR (`lint-build-selfcheck` workflow):
+## 1. Headless Selfcheck Suite (`npm run selfcheck`)
 
-- **Determinism:** `goldenPlacement` compares placement output against a canonical SHA-256 hash (`kernel.v1`). Same seed → same composition.
-- **Kernel:** rng, noise, sample, field, color, bake, harmony, organisms, staged-eval checks.
-- **GL pipeline:** scene contract, GL parity, composite, live-resolve, live-atlas, export-still, accum, cost-tier checks.
-- **Governor:** watchdog, governor-event-log, cost-tier checks against the real store slices through a hand-rolled harness (no React).
-- **Honest skips:** if Playwright/headless is unavailable, the affected checks skip loudly rather than weakening CI.
+The engine features over **80 dedicated selfchecks** executing directly in Node.js with zero browser dependencies:
 
-## Shader harness as a CI gate
+- **Mathematical Determinism:**
+  - `goldenPlacement.selfcheck.mjs`: Asserts bit-identical SHA-256 hashes for canonical placement seeds across base, displacement, stratified, and noiseOffset modes.
+  - `rng.selfcheck.mjs`: Verifies channel isolation across `dens`, `geo`, `attr`, `asset`, `color`, `noise`, and `dyn`.
+  - `noise.selfcheck.mjs`: Tests simplex continuity, fBm bounds, and curl divergence properties.
+- **Engine Spine Regressions:**
+  - `spineC.selfcheck.mjs`: Verifies critically damped heading springs, `motionSmoothing` scaling, layered life phase drift, and audio silence no-op contracts.
+  - `spineE.selfcheck.mjs`: Verifies `paletteMix` mode dissolves, loop-clock slider springs, and continuous fractional particle count fades.
+  - `spineF.selfcheck.mjs`: Verifies divergence-free curl wind ($\nabla \cdot \vec{v} \approx 0$), resolver-owned shared world noise with domain offsets, organism `vx`/`vy` item attribution, live displacement breathing, and mode `layers` band slipping.
+- **Physics & Simulation:**
+  - `particles.selfcheck.mjs`: Tests SoA particle simulation against the pre-SoA reference engine across 5 chaotic scenarios.
+  - `swarmWasm.selfcheck.mjs`: Proves numeric fidelity between the Rust/WASM simulation fast path and the JavaScript engine ($< 10^{-12}$ position delta on step 1, $< 10^{-9}$ on step 10).
+  - `bioDrives.selfcheck.mjs`: Verifies metabolism decay, chemotaxis scent climbing, pigment leaking, and grazer deposit/erode loops.
+  - `contacts.selfcheck.mjs`: Verifies bounce, stick, swap, die, and breed collision responses.
+- **Live Pipeline & Governor:**
+  - `liveResolve.selfcheck.mjs`: Verifies FIELD, FEED, and MOD inter-track patches and safe fallback handling.
+  - `governorCuts.selfcheck.mjs`: Asserts exact load shedding order and automatic restoration logic.
+  - `costTiers.selfcheck.mjs`: Measures and validates declared vs actual GPU pass costs.
 
-Every shader — main renderer, composite, ACCUM/echo passes, template FX, built-ins, debug — compiles and links through the checked builders with a uniform audit. A bad shader fails the build **naming the effect, file, and line**. GL errors become loud thrown errors instead of silent black screens.
+---
 
-## Uniform-sweep property tests
+## 2. WebGL Parity & Visual Diff Harness (`gl/parity/`)
 
-Every effect is stress-tested across its full parameter range in headless Chromium (18 effects, 66 cases): no glitch pixels (NaN/Infinity), colors in range, and **zero is provably a true no-op** (11 bit-exact proofs). Tests/docs only — zero visual changes.
+To prevent visual drift between WebGL implementations:
+- **Offscreen Headless Verification:** Headless Chromium rendering validates WebGL shaders against reference software bakes.
+- **Diff Policies (`diff.selfcheck.mjs`):**
+  - Evaluates maximum per-pixel delta and fraction of affected pixels.
+  - Strict tolerance for determinism regressions; perceptual tolerance for platform-dependent floating-point rounding.
 
-## Studio run manifests + `verify`
+---
 
-Every studio render writes a machine-readable **manifest** (run id, git sha, input hashes, per-edition results, classified failures) plus JSON-lines logs. `studio.py verify` re-renders from a manifest and proves byte-identical output. The farm's receipts.
+## 3. Preflight & PR Requirements
 
-## E2E smoke
-
-The `e2e-smoke` workflow boots the built app in real Chromium (Playwright) and exercises the boot/autosave/quarantine path, including the live GL canvas and atlas bake on capture.
-
-## MLX checks: loud skip, not silent pass
-
-Two pure-math CI checks (semantic-golden cosine check, cost-tier predictor) **skip loudly** until the Mac Studio runbook artifacts exist (`mlx_artifacts/`). See [The Curator Engine & MLX](MLX-Curator).
-
-## What this all buys
-
-Not more features — a system you can trust when it matters: live, on stage, or at 8K export at 2am. Every shader proven before it ships. Every render traceable to the exact inputs that made it. Every failure explaining itself instead of going silently black. The governor cutting from measured reality, not guesses.
+Per repository rules (`AGENTS.md`):
+- `npm run selfcheck` must be 100% green before opening a pull request.
+- Golden placement hashes cannot be weakened or altered to land visual changes.
+- New engine capabilities must provide dedicated selfcheck assertions demonstrating correctness and invariance.
