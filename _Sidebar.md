@@ -9,6 +9,7 @@
   * [Live Hardening, Governor & Tape](Architecture-Live-Hardening)
 * **Engine & Kernel**
   * [Engine Spine Roadmap](Engine-Spine-Roadmap)
+  * [Engine Spines C–F Review](Engine-Spines-C-F-Review)
   * [Kernel Specification](Kernel-v1-Specification)
   * [RNG, Noise & Wind Modules](Engine-RNG-and-Noise)
 * **Domains**
