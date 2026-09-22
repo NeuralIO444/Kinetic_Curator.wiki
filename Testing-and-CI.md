@@ -14,7 +14,8 @@ The engine features over **80 dedicated selfchecks** executing directly in Node.
   - `noise.selfcheck.mjs`: Tests simplex continuity, fBm bounds, and curl divergence properties.
 - **Engine Spine Regressions:**
   - `spineC.selfcheck.mjs`: Verifies critically damped heading springs, `motionSmoothing` scaling, layered life phase drift, and audio silence no-op contracts.
-  - `spineE.selfcheck.mjs`: Verifies `paletteMix` mode dissolves, loop-clock slider springs, and continuous fractional particle count fades.
+  - `spineE.selfcheck.mjs`: Verifies loop-clock slider springs and continuous fractional particle count fades (the mode-dissolve half is superseded — see below).
+  - `itemMorph.selfcheck.mjs`: Verifies the nearest-same-asset item matcher and position/scale/rotation/color blend that replaced the pixel dissolve for chip-triggered transitions (9 cases).
   - `spineF.selfcheck.mjs`: Verifies divergence-free curl wind ($\nabla \cdot \vec{v} \approx 0$), resolver-owned shared world noise with domain offsets, organism `vx`/`vy` item attribution, live displacement breathing, and mode `layers` band slipping.
 - **Physics & Simulation:**
   - `particles.selfcheck.mjs`: Tests SoA particle simulation against the pre-SoA reference engine across 5 chaotic scenarios.

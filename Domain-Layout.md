@@ -9,7 +9,7 @@ The layout domain coordinates geometric distribution, inter-track physics patche
 Kinetic Curator supports up to **4 content tracks** (KC-1 through KC-4) and **4 FX adjustment tracks**:
 - Each content track holds a complete instrument state: seed, sub-seed offsets, palette, layout mode, cellular automata grid, and asset weights.
 - The active track is edited live in the primary store; non-active tracks are preserved in `layerSnapshots`.
-- Multi-layer compositing respects per-track blend modes (`normal`, `screen`, `multiply`, `overlay`, `difference`, `plus-lighter`, `soft-light`) and opacity.
+- Multi-layer compositing respects per-track blend modes (`normal`, `screen`, `multiply`, `overlay`, `difference`, `plus-lighter`, `soft-light`) and opacity. A non-normal blend applies uniformly to every item in a layer (`sceneContract.js`'s `toInstance`) — the renderer coalesces that whole run into one scratch-draw + one composite rather than one GPU round-trip per item, which matters at scale: the SWARM flagship voice alone renders ~420 screen-blended items.
 
 ---
 
@@ -26,14 +26,17 @@ Tracks can couple to one another through physical interaction dialects without n
 
 ---
 
-## 3. Mode Dissolves & Slider Springs (Spine E)
+## 3. Chip Transitions: Item-Level Morph (superseded Spine E's pixel dissolve)
 
-Gestures on the stage are smooth and instrument-like rather than abrasive cuts:
-- **Pixel Dissolve for Chips:** Clicking mode chips (e.g. grid, fibonacci, swarm) or flagship voices triggers a GPU hold crossfade (`mixWithHold`) via the `paletteMix` state machine. Mode transitions dissolve seamlessly over the MIX slider or voice `blendSeconds`.
-- **Loop-Clock Slider Springs:** Slider adjustments are smoothed via exponential damping on the loop clock:
-  $$\Delta v = (v_{\text{target}} - v_{\text{current}}) \times \left(1 - e^{-14 \times \text{dtSec}}\right)$$
-  Settles cleanly and rounds to clean integers upon gesture completion.
-- **Continuous Float Counts:** Particle counts animate smoothly as floating-point quantities; fractional items fade their alpha continuously on spawn and death.
+Chip clicks (mode, palette, preset, voice) no longer cross-fade two rendered frames as pixels. Every particle, object, and asset stays alive through the switch and tweens its own position/scale/rotation/color toward the new layout — the "grow, don't stamp" principle applied to transitions themselves, not just to trails.
+
+- **Why the change:** the original Spine E pixel dissolve (`mixWithHold` via the `paletteMix` state machine) looked right on paper but read as a wash-out cross-fade in practice — not the continuous flow the instrument wants. `app/src/engine/kernel/itemMorph.mjs` (pure, selfcheck'd) replaced it for every chip-triggered transition.
+- **How matching works:** there's no true identity across two different placement algorithms — grid's item 5 has no real counterpart in cellular-automaton. `matchItems()` groups old and new items by `assetId`, then greedily pairs each group by nearest on-screen distance. The same shape slides to its nearest new slot within its own asset group; items unique to the old layout fade out in place, items unique to the new one fade in at their new spot.
+- **Where it lives:** `liveResolve.mjs` gives each content layer a signature (mode/behave/palette/asset-set — the same fields that used to trigger the pixel dissolve). On change, the layer's last-shown items become the morph's `fromItems`, tweening toward the freshly-simulated `toItems` over the MIX duration (reusing `paletteMix.mjs`'s smootherstep easing). Runs *after* FIELD/FEED/MOD patch application, so those always see true simulated positions, never a blended in-transition frame. A second click mid-morph re-bases from whatever's actually on screen rather than snapping.
+- **What the pixel dissolve still does:** `mixWithHold` isn't gone — it's scoped down to manual voice-MIX scrubbing (dragging the MIX control by hand) only. Auto chip-triggered transitions never touch it, so there's exactly one transition mechanism per trigger, never two stacked.
+- **Known limit, by design:** there is no cross-generator item identity to find — if the nearest-position heuristic produces a visibly wrong pairing on some specific mode transition, that's the heuristic's honest limit, not a hidden bug.
+
+**Slider Springs & Float Counts** (Spine E, still current): parameter sliders smooth via exponential damping on the loop clock, $\Delta v = (v_{\text{target}} - v_{\text{current}}) \times (1 - e^{-14 \times \text{dtSec}})$, settling cleanly and rounding to clean integers at rest. Particle counts animate as floating-point quantities; fractional items fade their alpha continuously on spawn and death.
 
 ---
 

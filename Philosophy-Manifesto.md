@@ -1,6 +1,8 @@
 # The Idea — manifesto, curator engine, and the feature gate
 
-*Plain-language version of [docs/MANIFESTO.md](https://github.com/NeuralIO444/Kinetic_Curator/blob/main/docs/MANIFESTO.md) and [docs/PHILOSOPHY.md](https://github.com/NeuralIO444/Kinetic_Curator/blob/main/docs/PHILOSOPHY.md).*
+*Plain-language version of the repo's philosophy docs — see the note below on which source file backs this page.*
+
+> **Note (2026-09-22):** `docs/MANIFESTO.md` — the source for the thesis and seven principles below — was deleted and replaced by [`docs/MANIFESTO_MVP.md`](https://github.com/NeuralIO444/Kinetic_Curator/blob/main/docs/MANIFESTO_MVP.md) while resolving a case-insensitive-filesystem collision (`MANIFESTO.md`/`manifesto.md` colliding as one file on macOS). The MVP manifesto is a shorter, differently-scoped pitch (Curated Chaos, Ghost Station, audio reactivity) and does **not** cover the governor-as-curator thesis or seven principles this page describes — that content currently survives only in git history (`git show <pre-921996e>:docs/MANIFESTO.md`). [`docs/PHILOSOPHY.md`](https://github.com/NeuralIO444/Kinetic_Curator/blob/main/docs/PHILOSOPHY.md) is still current and still backs the sections below that cite it.
 
 ## The thesis
 

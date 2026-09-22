@@ -12,9 +12,9 @@ The Engine Spine represents a disciplined sequential overhaul of the core render
 | **B** | **Skip Missing Atlas Cell** | **Shipped** | Renderer safely skips unbaked texture cells without throwing; live canvas never freezes during palette or chip switches. |
 | **C** | **Heading Springs + Ballistics** | **Shipped** | Critically damped heading with `motionSmoothing`, audio ballistics envelope followers, and per-agent phase offsets for organic life. |
 | **D** | **Live Mask Tint** | **Shipped** | GPU instance tinting with 60 FPS swatch crossfading via mask shaders; stills baker remains hex-based. |
-| **E** | **Mode Dissolve + Slider Springs** | **Shipped** | Mode transitions ride the `paletteMix` framebuffer dissolve (`mixWithHold`); loop-clock exponential damping springs on sliders; float particle counts with continuous alpha fading. |
+| **E** | **Mode Dissolve + Slider Springs** | **Shipped, then superseded** | Slider springs and float particle counts are still current. The pixel-dissolve half (`paletteMix`/`mixWithHold` for chip transitions) was replaced post-ship by item-level morph — see [Layout & Accumulation §3](Domain-Layout). `mixWithHold` now backs only manual voice-MIX scrubbing. |
 | **F** | **One Weather (Shared Noise + Curl Wind)** | **Shipped** | Single resolver-owned `createNoise(projectSeed)`; domain offsets per track; divergence-free `curl2` wind default; live displacement offset pass; organism `vx`/`vy` driving MOD. |
-| **G** | **Buffer Hygiene & Instancing** | *Parked* | Reused `Float32Array` VBO sub-data updates; piggyback on instance passes. |
+| **G** | **Buffer Hygiene & Instancing** | **Shipped (partial)** | `drawInstances` reuses a capped, grown-on-demand VBO via `bufferSubData` instead of reallocating on every draw call. Consecutive same-blend isolated items coalesce into one scratch-draw + composite instead of one per item (found necessary, not optional — see note below). Not done: folding across *interleaved* different-blend runs, deferred as genuinely order-sensitive. |
 
 ---
 
@@ -42,7 +42,7 @@ The Engine Spine represents a disciplined sequential overhaul of the core render
 ### Spine E — Mode-Chip Pixel Dissolve & Slider Springs
 - **Problem:** Switching from `grid` to `swarm` or changing slider values produced abrupt visual cuts.
 - **Solution:**
-  - Mode switches ride the `paletteMix` GPU framebuffer hold, crossfading between geometries seamlessly over the MIX duration.
+  - ~~Mode switches ride the `paletteMix` GPU framebuffer hold, crossfading between geometries seamlessly over the MIX duration.~~ **Superseded** — this read as a wash-out cross-fade rather than continuous flow in practice. Replaced by item-level morph (`engine/kernel/itemMorph.mjs`): every particle tweens its own position/scale/color toward the new layout instead of two frames dissolving. Full writeup: [Layout & Accumulation §3](Domain-Layout).
   - Parameter sliders feature exponential damping springs on the loop clock with clean integer rounding at rest.
   - Particle count supports floating-point quantities, smoothly fading the fractional agent's alpha during spawn and death.
 
@@ -53,3 +53,24 @@ The Engine Spine represents a disciplined sequential overhaul of the core render
   - Swarm physics defaults flock, murmuration, and mold to divergence-free `noise.curl2(...)` wind forces.
   - Live displacement updates as a non-destructive runtime offset pass using `loopTimeMs`, domain-warping the 5 bands of mode `layers`.
   - Organism items emit real `vx` and `vy`, enabling HYPE tracks to actively modulate target tracks via the MOD patch.
+
+---
+
+## 3. Post-ship findings & fixes
+
+Spines C–F landed as direct pushes to `main` rather than through the per-letter PR + review gate `AGENTS.md` describes — reviewed only afterward, in one batch ([Spines C–F Review](Engine-Spines-C-F-Review)). That batch review caught real regressions, since fixed:
+
+- **Isolated-item blend regression.** `renderLayerInstances`' per-item non-normal-blend path looked up the atlas cell by the old `asset|tint|accent` combo key. Spine D re-keyed the live atlas to asset-id only, with no fallback on this specific path (the normal-blend batch path had one). Every layer item on a non-normal blend mode — screen, multiply, etc. — silently never rendered live, while stills export (still keyed by the full combo) was unaffected. The SWARM flagship voice sets `blendMode: 'screen'` uniformly across all ~420 of its items, so this wasn't an edge case: SWARM was invisible on the live canvas.
+- **The fix exposed a real performance cliff.** Once the ~420 screen-blended SWARM items started rendering correctly, each one went through the isolated-item path's full scratch-FBO clear/draw/composite/copy cycle — fast enough on a real GPU to hide, but enough sequential GL round-trips to blow well past CI's e2e timeout on a slower, software-rendered runner (3/3 identical CI failures on the same test, reproduced 0/5 times locally with a fresh production build — the discrepancy was real GPU vs. CI's software rasterizer, not flakiness). Fixed by coalescing a *consecutive run* of same-blend isolated items into one scratch-draw + one composite — safe because a run shares one blend value by construction (nothing of a different blend sits between them in stacking order to reorder past), and because the scene contract assigns exactly one `blendMode` per layer today, so a "run" is typically a layer's entire isolated set. This is Spine G's "fold" bullet, done because it turned out load-bearing, not optional.
+- **CI itself was broken before any of this.** A leftover `let useCurl = false;` from Spine F's wind-mode branch (every code path reassigns it before it's ever read) tripped ESLint's `no-useless-assignment` rule — `main`'s `lint-build-selfcheck` job had been red since Spine F landed. Fixed, unblocking clean CI for every PR after it.
+
+### The layer-focus-swap discontinuity family
+
+`layersSlice.setActiveLayer` spreads the newly-selected layer's snapshot into the shared top-level `seed`/`layoutParams`/`paletteId` fields — by design, only the *active* layer's editing surface lives there; other layers render from their own `layerSnapshots`. Selecting a layer to edit its blend/opacity is a pure UI-focus change with no visual effect on the composite — but several pieces of loop state couldn't tell that apart from an actual edit, each producing its own visible "jump" on selection. Found and fixed one at a time, across four PRs:
+
+1. **The mode/palette dissolve fired.** `paletteMix`'s change detector reads the same shared fields Spine E's dissolve machinery watches — a focus swap looked identical to a real mode/palette change. Fixed with `paletteMix.resync()`: on an active-layer swap, the detector silently re-baselines to the new layer's values instead of reading them as a change.
+2. **The slider-spring cache held the wrong layer's numbers.** `liveLoop.mjs`'s loop-clock spring smoothing (`smoothedLayoutParams`) kept the *previous* layer's values across a swap — every numeric param (scale, alpha, audio depths, life drift) would visibly spring from the old layer's settled value toward the new layer's, instead of starting there. Fixed by clearing the cache on the same swap `paletteMix.resync()` already detects.
+3. **Life drift and world noise weren't per-layer.** The 12.5Hz life LFO (`driftOverlay`) was spread over the *active* layer only, so a focus swap hopped it: the outgoing layer snapped to raw values (displacement/jitter/noiseSpeed all jumping), the incoming layer started drifting mid-stream, and `useContinuousLife`'s baseline re-anchored on the same tick — three discontinuities compounding as "a very subtle jump" nobody could pin down at first. Fixed by making `applyLifeDrift()` a pure per-layer function in `liveResolve.mjs` — each layer's own params + lifeDrift + locks + the shared loop clock, swap-invariant by construction.
+4. **A dead pathway was still running.** Spine C moved life ownership into `liveLoop.mjs`, which writes the full life object every frame — but `useCanvasLife` kept writing its own `lifeRef.current` at ~6Hz to a value nothing read anymore (the loop's own `lifeRef?.current || {}` read had already been removed). Two writers, zero readers, re-rendering `CanvasPanel` every 160ms for nothing. Deleted the whole pathway rather than fix a race no one would ever observe.
+
+The pattern worth remembering: when per-track state is exposed by swapping which layer's data occupies a shared "active" slot, *every* piece of derived/smoothed/cached state downstream of that slot needs to either be keyed per-layer or explicitly re-baselined on the swap — a focus change is easy to mistake for an edit in exactly the number of places this had to be fixed in.
