@@ -38,6 +38,7 @@ The central thesis: **the governor is the curator.** Not a safety valve — a ta
 - **Capture & Export** — SNAP, RENDER FINAL (UNCAPPED), BATCH ×N, WebM REC (with ACCUM trails), project import/export, print desk on GPU readback.
 - **Tape Pre-Flight & Hardening** — strict 4-content / 4-FX track caps; pre-flight evaluation refuses arming tracks if GPU load is >= 100% of the 60 Hz budget (`TAPE FULL`).
 - **Over 80 Headless Selfchecks** — comprehensive regression testing across placement goldens, RNG channel isolation, WASM simulation parity, diff policies, and spine-specific assertions.
+- **Four-panel consolidation, in flight** — the seven legacy panels (CANVAS/LAYOUT/LAYERS/ASSETS/STIMULI/DAVIS/OUTPUT) are merging down to four (issue [#248](https://github.com/NeuralIO444/Kinetic_Curator/issues/248)). BUILD (layout + layer stack) and the first slice of PLAY (Evolve chips + beat router) have shipped; ASSETS briefly moved to a drawer and was reverted after a play-test call. See [Architecture](Architecture-Composition-Root) for the current panel state.
 
 ---
 
@@ -52,6 +53,7 @@ The central thesis: **the governor is the curator.** Not a safety valve — a ta
 | ⚙️ **[Engine & Kernel](Kernel-v1-Specification)** | Deterministic placement math, staged eval pipeline, SoA buffers, WASM fast path |
 | 🌪️ **[RNG & Noise Modules](Engine-RNG-and-Noise)** | 3D Simplex, fBm, divergence-free curl wind, shared world noise, channel PRNG |
 | 🎨 **[Layout & Accumulation](Domain-Layout)** | GPU accumulation & compositing, physical patches (FIELD/FEED/MOD), mode dissolves |
+| 🧭 **[Kinetics Glossary](Domain-Kinetics)** | CLOCK / LIFE / DYNAMICS / FIELDS / TRACKS / TRANSITIONS — the six-noun vocabulary for the loop |
 | 🎵 **[Audio & Davis Engine](Domain-Audio-and-Davis)** | Audio ballistics follower, heading springs, layered life, bio-drives |
 | 🧪 **[Testing & CI](Testing-and-CI)** | 80+ headless selfchecks, golden placement fixtures, WebGL diff harness |
 | 📚 **[Tutorials](Tutorials-Overview)** | Four persona-driven walkthrough tracks — Davis homage, creative technologist, live VJ, open-source dev |

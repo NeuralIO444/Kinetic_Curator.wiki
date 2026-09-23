@@ -14,6 +14,7 @@
   * [RNG, Noise & Wind Modules](Engine-RNG-and-Noise)
 * **Domains**
   * [Layout, Patching & Accumulation](Domain-Layout)
+  * [Kinetics Glossary](Domain-Kinetics)
   * [Palette System](Domain-Palettes)
   * [Audio, Life & Davis Engine](Domain-Audio-and-Davis)
 * **Development & Testing**
