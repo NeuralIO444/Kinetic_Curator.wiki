@@ -7,6 +7,7 @@
   * [Composition Root & Shell](Architecture-Composition-Root)
   * [State & Store Slices](Architecture-State)
   * [Live Hardening, Governor & Tape](Architecture-Live-Hardening)
+  * [KC-1 Apple Silicon Native Architecture](KC1-Apple-Silicon-Native-Architecture)
 * **Engine & Kernel**
   * [Engine Spine Roadmap](Engine-Spine-Roadmap)
   * [Engine Spines C–F Review](Engine-Spines-C-F-Review)
@@ -18,6 +19,7 @@
   * [Palette System](Domain-Palettes)
   * [Audio, Life & Davis Engine](Domain-Audio-and-Davis)
 * **Development & Testing**
+  * [Building & Running: Web & Desktop](Building-and-Running-Web-and-Desktop)
   * [Testing, Verification & CI](Testing-and-CI)
 * **Tutorials & Guides**
   * [Overview](Tutorials-Overview)

@@ -48,6 +48,8 @@ The central thesis: **the governor is the curator.** Not a safety valve — a ta
 |---|---|
 | 💡 **[The Idea](Philosophy-Manifesto)** | The manifesto, the two adversarial dynamics, the taste system, the feature gate |
 | 🏛️ **[Architecture](Architecture-Composition-Root)** | Composition root & panel registry, state/store slices, the governor-as-curator |
+| 🍏 **[KC-1 Native Architecture](KC1-Apple-Silicon-Native-Architecture)** | Apple Silicon UMA, Metal compute kernels, ANE Core ML offload, Media Engine |
+| 🚀 **[Building & Running](Building-and-Running-Web-and-Desktop)** | Complete build guide for Web (GitHub Pages) and macOS Desktop (Tauri .app/.dmg) |
 | 🛡️ **[Live Hardening & Tape](Architecture-Live-Hardening)** | Tape pre-flight checks, 4-track caps, present-during-bake, load shedding ladder |
 | ⚡ **[Engine Spine Roadmap](Engine-Spine-Roadmap)** | The sequential spine roadmap (Spines A through F shipped) |
 | ⚙️ **[Engine & Kernel](Kernel-v1-Specification)** | Deterministic placement math, staged eval pipeline, SoA buffers, WASM fast path |
