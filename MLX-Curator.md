@@ -30,4 +30,4 @@ Until those artifacts exist, the MLX CI checks **skip loudly** — a banner says
 
 ## The live side: the governor's event log
 
-The curator engine is visible where you perform. The governor keeps a bounded diary of every shed/restore — timestamp, FPS window, cut, clearance — with JSON export, plus a dev-only X-ray panel showing the live pass chain with per-pass cost. Recording and display only; shed behavior untouched. See [Live Hardening & the Governor](Architecture-Live-Hardening).
+The curator engine is visible where you perform. The governor keeps a bounded diary of every shed/restore — timestamp, FPS window, cut, clearance — with JSON export, plus the dev-only DEV tab (merged Shader Lab + X-Ray + Gov Tune, #692), where X-Ray shows the live pass chain with per-pass cost. Recording and display only; shed behavior untouched. See [Live Hardening & the Governor](Architecture-Live-Hardening).

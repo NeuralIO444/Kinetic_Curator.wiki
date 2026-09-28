@@ -18,4 +18,14 @@ Clicking a palette chip doesn't just restyle the next frame — it **recolors th
 - **Rapid clicks mid-blend don't jump or flash** — a new click retargets the in-flight dissolve instead of restarting it.
 - Trails stay coherent through the dissolve: the ACCUM feedback keeps the old palette's trails while the live frame dissolves into the new one.
 
+## Color modes — FADE / WASH / INJECT
+
+The palette strip's mode switch changes *how* a palette change moves through the picture. The MIX slider (0–8s) is the shared time for all three; 0s cuts instantly.
+
+- **FADE** — the whole picture melts. The live swarm recolors in place and the render crossfades from the old palette to the new one. Rapid clicks mid-blend retarget the in-flight dissolve instead of flashing.
+- **WASH** — color soaks from the middle outward. A dye front chases through the marks; the old palette's ACCUM trails linger while the wash moves through.
+- **INJECT** — the field dyes first, then the swarm catches up. The new color spreads through the moving marks last.
+
+Same slider, three choreographies. Pick per moment, not per project.
+
 **Canon is sacred; overlay is play.** The shipped asset catalog never receives session junk — your own traces live on the project as `user:*`.

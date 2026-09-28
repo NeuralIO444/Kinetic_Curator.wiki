@@ -61,3 +61,12 @@ When ACCUM is engaged, visual trails are generated via a ping-pong framebuffer l
 - **Mode `layers` Sediment:** The 5-band horizontal sediment sampler slips at differentiated octave speeds:
   $$\text{speed}_{\text{band}} = \text{noiseSpeed} \times (0.4 + \text{band} \times 0.25)$$
   allowing bands to glide past one another like natural strata.
+
+## 6. The sampler registry
+
+Every layout mode is a registered sampler in `app/src/engine/kernel/sample/registry.js`, enumerated in `app/src/data/layout-modes.js`. The full set today:
+
+`random` · `grid` · `fibonacci` · **`phyllotaxis`** · `radial` · `swarm` · `noise` · `hype` (moth·hype) · `stratified` · `flow` · `layers` · `rails` · `ca` (cellular) · `orbit` · `abacus` · `murmuration`
+
+- **phyllotaxis** (new, #673) is the golden-angle family's exposed form: fibonacci is its fixed point (Vogel's disc at exactly 2π/φ²). The **DIVERGENCE** slider in BUILD (−20°…+20°, 0.1° steps) offsets the divergence angle — the only knob that changes the parastichy, the count of visible spiral arms. At 0° it's bit-identical to fibonacci; a fraction of a degree off and the eye counts a different arm family.
+- Samplers that don't exist yet: truchet, voronoi, l-system are proposed, not merged. Don't document them as real.

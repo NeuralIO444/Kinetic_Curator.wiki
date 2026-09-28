@@ -2,7 +2,7 @@
 
 **Reviewed Commit Range:** [`e086cb0..b2e76d0`](https://github.com/NeuralIO444/Kinetic_Curator/compare/e086cb0...b2e76d0)  
 **Evaluator:** Review Agent (Grok / Antigravity pair)  
-**Contract Baseline:** [`AGENTS.md`](../AGENTS.md) and [`docs/ENGINE_PLAN.md`](ENGINE_PLAN.md)  
+**Contract Baseline:** [`AGENTS.md`](https://github.com/NeuralIO444/Kinetic_Curator/blob/main/AGENTS.md) and [`docs/ENGINE_PLAN.md`](https://github.com/NeuralIO444/Kinetic_Curator/blob/main/docs/ENGINE_PLAN.md)  
 **Date:** 2026-09-21  
 
 ---

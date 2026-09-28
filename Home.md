@@ -32,13 +32,18 @@ The central thesis: **the governor is the curator.** Not a safety valve — a ta
 - **FX layers** — Photoshop-style adjustment layers: each one affects everything below it, and stacked FX compose honestly (up to 4 FX tracks).
 - **ACCUM trails** — GPU accumulation at half-res on Retina with velocity smear; halation, mip-bloom, stipple diffusion, chromatic edge offset; flow-advected/smoke-curled trails and multi-tap echoes; audio-reactive glow; silence is a true no-op.
 - **Item-Level Chip Morph** — mode, palette, preset, and voice chips no longer cross-fade two rendered frames as pixels. Every particle stays alive through the switch and tweens its own position/scale/color toward the new layout; a nearest-same-asset heuristic pairs old items to new ones since there's no true identity across two placement algorithms. The GPU pixel dissolve still exists, scoped down to manual voice-MIX scrubbing only. Sliders feature exponential loop-clock damping springs.
+- **Plenum Engine** — the render engine has a name and a five-phase order: sweep, resolve, hold, finish, light. Every frame begins as void; the plenum is where it arrives, 60 times a second. (See [Plenum Engine](Plenum-Engine))
+- **Living boot / First Light** — the instrument wakes up playing, never blank. A curated starter preset, palette, and 2–3 assets are rolled on boot — randomness picks *which* tasteful setup, never the contents. (See [First Light](First-Light))
+- **Color modes on the palette bar** — FADE (the whole picture melts), WASH (color soaks outward from the middle), INJECT (the field dyes first, the swarm catches up). One shared 0–8s MIX slider sets the time. (See [Color Modes](Color-Modes))
+- **New sampler: phyllotaxis** — the golden-angle family with the divergence exposed. A DIVERGENCE slider (−20°…+20°) in BUILD walks the spiral-arm count off the Fibonacci fixed point. (See [Layout & Accumulation](Domain-Layout))
+- **New BEHAVE mode: lorenz** — seven steering profiles now: cruise, flock, orbit, scatter, mold, levy, lorenz.
 - **Synthetic Biology & Bio-Drives** — organisms feature metabolism, fatigue, hunger-boosted cohesion, chemotaxis across a $64 \times 36$ dynamic scent field, grazer traits, and radial wing fans.
 - **Davis engine** — beat arbiter (phrase / evolve / both), phrase loops, Evolve sets, morph transitions, phrase clock, continuous LFO life.
 - **Colour authoring** — full palette reveal, slot edit / locks, harmony schemes, user palette library.
 - **Capture & Export** — SNAP, RENDER FINAL (UNCAPPED), BATCH ×N, WebM REC (with ACCUM trails), project import/export, print desk on GPU readback.
 - **Tape Pre-Flight & Hardening** — strict 4-content / 4-FX track caps; pre-flight evaluation refuses arming tracks if GPU load is >= 100% of the 60 Hz budget (`TAPE FULL`).
 - **Over 80 Headless Selfchecks** — comprehensive regression testing across placement goldens, RNG channel isolation, WASM simulation parity, diff policies, and spine-specific assertions.
-- **Four-panel consolidation, in flight** — the seven legacy panels (CANVAS/LAYOUT/LAYERS/ASSETS/STIMULI/DAVIS/OUTPUT) are merging down to four (issue [#248](https://github.com/NeuralIO444/Kinetic_Curator/issues/248)). BUILD (layout + layer stack) and the first slice of PLAY (Evolve chips + beat router) have shipped; ASSETS briefly moved to a drawer and was reverted after a play-test call. See [Architecture](Architecture-Composition-Root) for the current panel state.
+- **Seven production tabs, settled.** CANVAS (the live stage) + BUILD (layout modes, params, layer stack) + ASSETS (pool + Studio) + STIMULI (audio-reactive) + DAVIS (Evolve engine) + PLAY (performance surface: Evolve chips, beat router, MORPH EVOLVE, PHRASE LOOP) + PIPELINE (capture, batch, stage output — the old OUTPUT refactored, #542). A dev-only DEV tab holds Shader Lab, X-Ray, and Gov Tune (#692). The #248 consolidation is closed: STIMULI and DAVIS fold into PLAY as named sections next; nothing gets deleted. See [Architecture](Architecture-Composition-Root).
 
 ---
 
@@ -59,6 +64,10 @@ The central thesis: **the governor is the curator.** Not a safety valve — a ta
 | 🎵 **[Audio & Davis Engine](Domain-Audio-and-Davis)** | Audio ballistics follower, heading springs, layered life, bio-drives |
 | 🧪 **[Testing & CI](Testing-and-CI)** | 80+ headless selfchecks, golden placement fixtures, WebGL diff harness |
 | 📚 **[Tutorials](Tutorials-Overview)** | Four persona-driven walkthrough tracks — Davis homage, creative technologist, live VJ, open-source dev |
+| 🔳 **[Plenum Engine](Plenum-Engine)** | The render engine: sweep / resolve / hold / finish / light |
+| 🎚️ **[Color Modes](Color-Modes)** | FADE, WASH, INJECT — how palette changes move through the picture |
+| 🧰 **[Asset Studio](Asset-Studio)** | The SVG asset editor: merge with chamfer, live blend preview |
+| 🌅 **[First Light](First-Light)** | Living boot — the instrument wakes up playing |
 
 ---
 

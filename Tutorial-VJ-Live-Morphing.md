@@ -13,3 +13,7 @@ The palette strip at the top of the app is a performance control, not a settings
 3. **Want a hard cut?** Drag MIX to 0s — palette clicks cut instantly, like before.
 4. **Mash it.** Rapid palette clicks mid-blend retarget the dissolve instead of flashing — you can ride the chips like a crossfader.
 5. Try it with **trails on** and **audio feeding the glow** — the dissolve reads completely differently when the feedback buffer is involved.
+
+## Color modes (FADE / WASH / INJECT)
+
+The MIX slider is shared by three choreographies. The button next to it switches the move: **FADE** melts the whole picture, **WASH** soaks color outward from the middle, **INJECT** dyes the field first and lets the swarm catch up. Same slider, pick the move that fits the bar you're in.

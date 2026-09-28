@@ -26,7 +26,7 @@ Distilled from Joshua Davis's practice — dynamic abstraction, as a working cre
 1. **The code is the artwork.** Creativity lives in the system behind the images, not any single output. The swarm bake, the ACCUM passes, the FX layers — those are the art. Renders are specimens.
 2. **Controlled chaos.** Set the rules — palette, physics, boundaries — then let the system surprise you. Same look and feel every time, never the same image twice. Seeded, replayable, honest.
 3. **The artist is the curator.** Run the system hundreds of times, freeze the keeper, throw the rest away. Taste is selection — and now the governor curates too, in real time, on stage.
-4. **Constraints are the aesthetic.** Four panels. Declared cost tiers. A documented shed order. Limitations shown honestly are a feature of the instrument, not an apology.
+4. **Constraints are the aesthetic.** Capped tabs. Declared cost tiers. A documented shed order. Limitations shown honestly are a feature of the instrument, not an apology.
 5. **Make the tools your own.** The taste model learns from *your* keeps only. Never clicks, never anyone else's renders. The instrument carries your hand.
 6. **Share the code.** MIT. Open source. Software by creatives, for creatives.
 
@@ -35,7 +35,7 @@ Distilled from Joshua Davis's practice — dynamic abstraction, as a working cre
 Deliberate limitations, performed honestly. Not a Houdini or After Effects kitchen-sink — a small instrument with hard edges:
 
 - **One instrument.** The live canvas is the GPU pipeline. No studio-first/live-canvas split.
-- **Four panels.** PLAY / BUILD / ASSETS (as a drawer) / OUTPUT. (Tracked in issue #248; the current app still shows the seven legacy panels while the consolidation is built.)
+- **Few panels, hard edges.** Seven production tabs: CANVAS + BUILD + ASSETS + STIMULI + DAVIS + PLAY + PIPELINE (DEV is dev-only). The #248 consolidation closed with STIMULI and DAVIS slated to fold into PLAY as named sections — nothing deleted, controls move. OUTPUT became PIPELINE (#542). The tab strip stays capped: a new tab means retiring an old one.
 - **Honest controls.** A control that doesn't drive the engine is disabled or labeled. A slider never promises more than the shader delivers.
 - **Sleeper UI.** One enum beats six sliders.
 

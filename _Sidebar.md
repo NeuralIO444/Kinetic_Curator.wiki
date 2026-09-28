@@ -3,6 +3,7 @@
   * [Manifesto & the Curator Engine](Philosophy-Manifesto)
   * [MLX & the Mac Studio](MLX-Curator)
   * [About Matt](About-Matt)
+  * [First Light — Living Boot](First-Light)
 * **Architecture**
   * [Composition Root & Shell](Architecture-Composition-Root)
   * [State & Store Slices](Architecture-State)
@@ -13,10 +14,13 @@
   * [Engine Spines C–F Review](Engine-Spines-C-F-Review)
   * [Kernel Specification](Kernel-v1-Specification)
   * [RNG, Noise & Wind Modules](Engine-RNG-and-Noise)
+  * [Plenum Engine](Plenum-Engine)
 * **Domains**
   * [Layout, Patching & Accumulation](Domain-Layout)
   * [Kinetics Glossary](Domain-Kinetics)
   * [Palette System](Domain-Palettes)
+  * [Color Modes: FADE / WASH / INJECT](Color-Modes)
+  * [Asset Studio](Asset-Studio)
   * [Audio, Life & Davis Engine](Domain-Audio-and-Davis)
 * **Development & Testing**
   * [Building & Running: Web & Desktop](Building-and-Running-Web-and-Desktop)

@@ -6,44 +6,31 @@ The UI presentation shell and the core calculation kernel stay decoupled: the sh
 
 - **Zero business logic.** The shell manages layout frames, zones, and panel mounting — no domain math, no store mutation code.
 - **Panel registry.** Panels are registered data-first via `PanelRegistry` (`id`, `title`, `icon`, `component`, `zone`). Adding a panel is one registry entry; the shell knows nothing about features.
-- **PaletteStrip.** The persistent top strip (not a registry panel) — palette chips, harmony, shuffle, save, and the VJ MIX crossfade slider.
+- **PaletteStrip.** The persistent top strip (not a registry panel) — palette chips, harmony, shuffle, save, the **color mode switch** (FADE / WASH / INJECT — how the next palette change moves through the picture), and the VJ MIX slider (0–8s, the shared color time). See [Color Modes](Color-Modes).
 - **MasterBar.** The persistent bottom toolbar below the view (not a registry panel) — tape readout, FPS, budget, pause/seed/quality controls, and live status pills (autosave, performance, mic).
 - **CanvasPanel is the primary zone** — the live WebGL viewport. All capture (SNAP, REC, finals) reads real GPU pixels.
 
 ## The panels today
 
-As of the second wave of the [#248 consolidation](https://github.com/NeuralIO444/Kinetic_Curator/issues/248) (BUILD shipped, PLAY's first slice shipped, ASSETS reverted to a tab):
+Seven production tabs. CANVAS is the primary zone; everything else is a secondary tab.
 
 | Panel | Role |
 |---|---|
-| CANVAS | The live WebGL stage (primary zone) |
-| BUILD | Layout modes, params, presets, randomize, **and** the layer stack (blend modes, mattes, PATCH row) — absorbed LAYOUT (Phase 2) and LAYERS (Phase 3) |
-| ASSETS | Asset pool browser, weights, Asset Studio editor |
+| CANVAS | The live WebGL stage (primary zone). All capture reads real GPU pixels. |
+| BUILD | Layout modes (incl. the phyllotaxis sampler + DIVERGENCE slider), params, presets, randomize, and the layer stack (blend modes, mattes, PATCH row) — absorbed LAYOUT (Phase 2) and LAYERS (Phase 3) |
+| ASSETS | Asset pool browser, weights, Asset Studio editor. Briefly a drawer (Phase 1, #415), reverted to a tab after a play-test call (#467/#468, 2026-09-23) — the drawer trigger was too hidden. The drawer mechanism stays in `Shell.jsx`, idle. |
 | STIMULI | Audio-reactive controls, shimmer, mic/source |
-| DAVIS | Evolve engine: beat arbiter, phrase clock, setlists, morph |
-| PLAY | New (Phase 4, first slice only): Evolve chips + shimmer readout, beat router. Still slated to absorb the rest of STIMULI and DAVIS in later phases |
-| OUTPUT | SNAP, RENDER FINAL (+UNCAPPED), BATCH, WebM REC, project import/export, print desk |
+| DAVIS | Evolve engine: beat arbiter, phrase clock, setlists, morph (trimmed; EVOLVE/MORPH/PHRASE now live in PLAY) |
+| PLAY | The performance surface (Phases 4–5 shipped): Evolve chips + shimmer readout + SOURCE/INTERVAL, beat router, MORPH EVOLVE, PHRASE LOOP. Still slated to absorb STIMULI and DAVIS as named sections in later phases — no deletion, controls move. |
+| PIPELINE | Capture and stage output: SNAP, RENDER FINAL (+UNCAPPED), BATCH, WebM REC, project import/export, print desk, fullscreen stage, SETUP section. The old OUTPUT panel, refactored in #542. |
 
-That's 7 tabs, not yet 4 — the consolidation is mid-flight (see below). LAYOUT and LAYERS as standalone panels are gone for good; STIMULI and DAVIS remain until PLAY's later phases absorb them.
+Dev-only (never in production builds): **DEV** — one tab merging Shader Lab (GLSL playground), X-Ray (the governor's live pass chain with per-pass cost), and Gov Tune (#692).
 
-**ASSETS was briefly a drawer, then reverted.** Phase 1 (PR #415) moved it from a tab to a persistent-trigger overlay. Matt's play-test call (#467/#468, 2026-09-23) reversed it: the drawer trigger was too hidden for a panel operators open often. ASSETS is back in the tab strip at `zone: 'secondary'`. The drawer mechanism itself — `Shell.jsx`'s generic `DrawerOverlay.jsx`, the `zone: 'drawer'` registry value — still exists in the codebase, unused, ready for a future panel that actually fits the "open briefly, close" pattern.
+## The consolidation, settled (was #248)
 
-Dev-only panels (lazy chunks, never in production builds): **SHADER LAB** (GLSL playground) and **X-RAY** (the governor's live pass chain with per-pass cost).
+The Teenage Engineering consolidation is **closed** (issue #248, closed 2026-09-23). What landed: BUILD absorbed LAYOUT and LAYERS; PLAY was created and took EVOLVE chips + beat router (Phase 4) then MORPH EVOLVE + PHRASE LOOP (Phase 5, #497); the ASSETS drawer experiment was tried and reversed on a real play-test finding. The accepted end state, per Matt's 2026-09-23 call on the issue: **STIMULI folds into PLAY as named sections** (control clusters don't fit anywhere else) and **DAVIS becomes a named homage section in PLAY** (its canvas-behavior piece already exists as layout mode `ca`) — sections, not deletions. The §3 delete-phase of the old plan doc was overturned; the plan doc's acceptance boxes ride the implementation PR.
 
-## The 4-panel consolidation (in progress)
-
-The Teenage Engineering consolidation — tracked in **issue #248**, phased plan in [`docs/PANEL_CONSOLIDATION_PLAN.md`](https://github.com/NeuralIO444/Kinetic_Curator/blob/main/docs/PANEL_CONSOLIDATION_PLAN.md) — merges seven tabs down to four:
-
-| Panel | Absorbs | Contains | Status |
-|---|---|---|---|
-| **BUILD** | Layout + Layers | Layout modes, params, preset browser, layer stack, blend modes, mattes, PATCH row | **Shipped** (Phases 2–3, PRs #443/#445) |
-| **PLAY** | Stimuli + Davis | Evolve chips + shimmer readout, morph, phrase clock, audio-reactive controls, ACCUM gestures (FREEZE / CLEAR / SWELL), performance sliders, the governor's constraint readout | **In progress** — Phase 4 (Evolve chips + beat router only, PR #447) shipped; Phases 5–10 (the rest of Stimuli and Davis) not started |
-| **ASSETS** | (drawer/modal attempt, reverted) | Asset pool browser, weights, Asset Studio editor | **Reverted to tab** (Phase 1 shipped as #415, reversed as #467/#468) |
-| **OUTPUT** | (unchanged) | Capture: stills, batch, recordings, print desk | N/A — no move needed |
-
-Also shipped: **Phase 0**, the docs-only groundwork every later phase points at — a PR template with a required **Loop** section (perform/capture/learn/guide) and [`docs/DECISIONS.md`](https://github.com/NeuralIO444/Kinetic_Curator/blob/main/docs/DECISIONS.md), an append-only log seeded with the 4-tab-cap rule, the governor cost-tier contract summary, and a taste-v1 file-format spec.
-
-The budget rule: **the tab strip is capped at 4 tabs.** A new tab requires retiring an old one. New features go into an existing panel or a modal — never a new tab by default. Hotkeys stay stable through the move; controls move, nothing is deleted. The plan phases land strictly in order, one merged PR before the next branch opens — `PanelRegistry.js` and `helpCopy.js` are touched by nearly every phase, so sequential landing avoids merge conflicts on those two files entirely. The Phase 1 reversal is itself evidence the plan is willing to walk a phase back on a real play-test finding rather than force a bad UX through because it shipped.
+The budget rule still stands: **the tab strip is capped.** A new tab requires retiring an old one. New features go into an existing panel or a modal — never a new tab by default.
 
 ## The scene contract
 

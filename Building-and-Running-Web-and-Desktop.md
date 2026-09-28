@@ -44,7 +44,7 @@ npm run dev
 # Or directly in the app directory:
 npm run dev --prefix app
 ```
-Opens instantly at `http://localhost:5173/`. Changes in React, shaders, or store slices hot-reload in real-time.
+Opens at `http://localhost:5173/Kinetic_Curator/` (the dev server serves under the `/Kinetic_Curator/` base path, same as the Pages deploy). Changes in React, shaders, or store slices hot-reload in real-time.
 
 ### Building for Production
 ```bash
