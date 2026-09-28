@@ -10,7 +10,7 @@
 **Matt Ciaglia**
 *Photographer first. Designer by trade. Curator of chaos.*
 
-[Website](https://mattciaglia.com/) · [Instagram](https://www.instagram.com/prismthief) · [GitHub](https://github.com/NeuralIO444) · [BlockWalk](https://blockwalk.org)
+[Website](https://www.mattciaglia.com/) · [Email](mailto:neural_io_444@icloud.com) · [Instagram](https://www.instagram.com/prismthief) · [GitHub](https://github.com/NeuralIO444) · [BlockWalk](https://blockwalk.io)
 
 **Motion designer** based in **Los Angeles**, open to **remote** roles. Fifteen years in entertainment marketing, passionate about combining art and technology.
 
