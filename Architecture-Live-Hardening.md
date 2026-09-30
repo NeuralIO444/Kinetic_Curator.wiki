@@ -35,10 +35,11 @@ Clicking a palette chip, flagship voice, or new asset combination must never fre
 
 ## 4. The Showrunner's cut list — order is the contract
 
-The governor's shed order is owned by `app/src/hooks/governorCuts.js`. One step per sustain + cooldown cycle; pixels drop before anything visible is cut:
+The governor's shed order is owned by `app/src/hooks/governorCuts.js`. One step per sustain + cooldown cycle; the cheapest cosmetic cut goes first, pixels drop before anything visible is cut:
 
 | # | Cut | What it does | Recovery |
 |---|---|---|---|
+| 0 | Edge AA off (FXAA) | Cosmetic — the cheapest thing to lose. First shed, last restored (#740) | Auto |
 | 1 | Resolution scaling | `renderScale` 1 → 0.75 → 0.5 → 0.33 | Auto |
 | 2 | Quality tier step | HIGH → BALANCED → PERF | Auto |
 | 3 | Mirror/gloss/ACCUM shed | The existing `perfTier1` path | Auto |
