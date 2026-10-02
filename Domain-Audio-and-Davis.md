@@ -43,7 +43,14 @@ Organisms feature simulated metabolic drives:
 
 ---
 
-## 5. The Davis / Evolve Engine
+## 4b. Audio routes, METER and FEEL (#790)
+
+Reactivity is a table, not hard-wired math. `audioRoutes` (null = the default table) is project state: sanitized at one trust boundary, ≤16 routes, duplicate pairs dropped, `[]` meaning audio drives nothing, saved, undoable. The STIMULI MATRIX edits it — pick an input (sound or one of seven named log-spaced bands, Sub…Air), a target and a depth. The METER reads from a second analyser so modulation is untouched. FEEL presets (Gentle / Punchy / Violent) set DEPTH, SCALE, ALPHA, LIFE, ATTACK, DECAY, RESPONSE and SWELL in one undo step; PUNCHY is the factory reactivity. A FILE source can ship a `kc-audio-envelope/1` sidecar (`studio/audio_envelope.py`) so the same file drives the same visuals every play.
+
+## 5. The Davis / Evolve Engine (the Director panel)
+
+The panel is now called **Director** (#830): VOICES (flagship voices, load-only, with a ✎ fork dish into MY VOICES), GENERATE (EVOLVE/STOP, favorite, new seed, sub-seed surgery, live generation progress), PERFORM (phrase-clock readout, ACCUM gestures).
+
 
 - **Beat Arbiter:** Routes musical triggers through `PHRASE`, `EVOLVE`, or `BOTH`. Phrase serves as the loop clock; evolve gates parameter mutations.
 - **Hits Setlist:** Curated favorite presets with $1–9$ number-key recall, Enter key advance, and seamless morph transitions.

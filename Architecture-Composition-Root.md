@@ -20,7 +20,7 @@ Seven production tabs. CANVAS is the primary zone; everything else is a secondar
 | BUILD | Layout modes (incl. the phyllotaxis sampler + DIVERGENCE slider), params, presets, randomize, and the layer stack (blend modes, mattes, PATCH row) — absorbed LAYOUT (Phase 2) and LAYERS (Phase 3) |
 | ASSETS | Asset pool browser, weights, Asset Studio editor. Briefly a drawer (Phase 1, #415), reverted to a tab after a play-test call (#467/#468, 2026-09-23) — the drawer trigger was too hidden. The drawer mechanism stays in `Shell.jsx`, idle. |
 | STIMULI | Audio-reactive controls, shimmer, mic/source |
-| DAVIS | Evolve engine: beat arbiter, phrase clock, setlists, morph (trimmed; EVOLVE/MORPH/PHRASE now live in PLAY) |
+| DIRECTOR (was DAVIS, #830) | Voices (flagship, load-only, ✎ fork into MY VOICES), GENERATE (Evolve + progress), PERFORM. Evolve engine: beat arbiter, phrase clock, setlists, morph (trimmed; EVOLVE/MORPH/PHRASE now live in PLAY) |
 | PLAY | The performance surface (Phases 4–5 shipped): Evolve chips + shimmer readout + SOURCE/INTERVAL, beat router, MORPH EVOLVE, PHRASE LOOP. Still slated to absorb STIMULI and DAVIS as named sections in later phases — no deletion, controls move. |
 | PIPELINE | Capture and stage output: SNAP, RENDER FINAL (+UNCAPPED), BATCH, WebM REC, project import/export, print desk, fullscreen stage, SETUP section. The old OUTPUT panel, refactored in #542. |
 
