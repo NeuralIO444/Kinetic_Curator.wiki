@@ -22,6 +22,7 @@
   * [Color Modes: FADE / WASH / INJECT](Color-Modes)
   * [Asset Studio](Asset-Studio)
   * [Audio, Life & Davis Engine](Domain-Audio-and-Davis)
+  * [Telemetry & the Honest Feed](Telemetry-Honest-Feed)
 * **Development & Testing**
   * [Building & Running: Web & Desktop](Building-and-Running-Web-and-Desktop)
   * [Testing, Verification & CI](Testing-and-CI)

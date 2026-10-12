@@ -53,3 +53,23 @@ For offline still baking and batch export:
 - Evaluates at over $1.3\times$ native JS speed.
 - Verified in CI to maintain hard numeric parity ($< 10^{-12}$ position delta on step 1, $< 10^{-9}$ on step 10) against the pure JS engine.
 - Automatic scope gating falls back cleanly to the JS engine for organism modes, contact breeds, and live attractor interactions.
+
+---
+
+## 5. Attractor Field, Heroes & the Rhythm Layer (2026-10)
+
+### Attractor field (`engine/kernel/field/attractors.js`, #1200)
+
+A standalone, pure module following the kernel field contract (`{ kind, sample(nx, ny) -> 0..1 }` in normalized canvas space), so it composes with `combineFields` and the rejection samplers unchanged. Attractors are points with a radius and a falloff profile (`smooth` / `linear` / `gaussian`); multiple attractors compose by maximum. The field bends placement density toward the attractors: density pooling happens where the field runs high. Zero attractors is a provable no-op — the field samples exactly 1 everywhere, so combining it with any base field returns the base field's samples bit-for-bit. Tier 0: structural substrate, never shed.
+
+**Heroes** are the second mechanism in the same module: a per-index flag for a handful of marks that break the field rules — larger scale, rotated against the prevailing direction. Scarcity is the point: the count is hard-capped (max 7), never a percentage. Selection and transforms are deterministic per seed, never per-frame.
+
+Colonization (§6 of [Layout & Accumulation](Domain-Layout)) keeps its own attractor notion — the points its veins pursue. The two are not yet one module; this field is the candidate shared implementation, and the unification is proposed, not adopted.
+
+### Field→channel modulation (`engine/fieldMap.mjs`, #1199)
+
+Documented with the layout system it serves: [Layout & Accumulation §7](Domain-Layout). Kernel-side, the load-bearing facts are the hard gate (inactive config ⇒ items untouched, maths skipped) and determinism (seeded noise field; density derived from seeded positions; pure curves).
+
+### Rhythm kinemes (`engine/kineme.js`, #1198)
+
+The kineme pattern set is now `DRIFT / SWELL / THUMP / ORGANIC / CADENCE`. The last two are a different kind: they do not re-weight driver amounts but switch on a **rhythm placement layer** — a field over spacing, scale and rotation evaluated per placement. ORGANIC samples the shared Perlin field; CADENCE is a sine field (3 cycles, diagonal wavefronts, fixed per-channel phases). Rhythm is static per (seed, placement): it survives printing and mode switches, and the time-based driver patterns ride on top of it.

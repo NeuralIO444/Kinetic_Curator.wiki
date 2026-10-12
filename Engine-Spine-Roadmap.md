@@ -92,3 +92,26 @@ With Spines A–F closed and reviewed, a design pass introduced a six-noun vocab
 - **Also landed nearby, same window:** #444 (chip-morph landing z-fight, fixed as #464), plus #453/#465/#469/#420/#431 from a concurrent work session (including the `paletteMix.mjs` rename from `mixEase` → `morphEase` referenced above).
 
 The issues this pass opened are all closed now: **#456** (TRACKS patches dropped on save/load + the 4-track cap bypassable on load), **#451** (the second DYNAMICS-driven z-fight generator), **#474** (a slowRender-specific warp pop), and **#478** (the `cache-verify.spec.js` CI flake). The guardrail tiers below are the standing decisions.
+
+---
+
+## 5. After the spines: the petri-dish phases (2026-10)
+
+With the spines closed, work is ordered by the petri-dish roadmap (`docs/ROADMAP_PETRI_DISH.md` in the repo): one phase open at a time, desktop and iPad first, live stage use welcome but not the design driver. Status as of the 2026-10-12 sync:
+
+| Phase | Focus | Status |
+|---|---|---|
+| **1** | **The dish spine** — the live loop and the replayer step one dish; strata replace the mixer | **Done** |
+| **2** | **Stress, bands, telemetry** — honest signals drive band changes; takes record their stress + band history | **Done** |
+| **3** | **Wet lab & hierarchy** — the asset panel as bio wet lab; pins, attachment, creatures form under pressure + field conditions | **Open** — steps 1–3 built (hierarchy core, PIN tool, ATTACH points + dish pressure, the formation rule); step 4, the Moth Pilot (#1206), in progress; step 5 next |
+| **4** | **Influences** — Davis, LOIS and the Queen read the band and the room (#1356) | Named, not open yet |
+
+**The dish roster is the BUILD panel now.** Phase 1's strata rebuild (#1203) shipped the block-stack panel: chunky strata blocks ordered ▲ FRONT → GROUND ▼ ("stack order is depth"), each with a left type stripe (CONTENT teal, MATH red, FX purple), a position numeral, movement/state controls, and a one-line amber parameter summary when collapsed; tapping expands the block inline to the same editors the old rows had. Along the left edge between two blocks, the stripe splits into a **mix seam** — two thin lines, one per neighbour's type colour, crossfading between different types and running unbroken between same-type neighbours. **+ ADD STRATUM** sits at the bottom (one-tap add; long-press opens the type chooser). The roster data model is unchanged — this is a pure UI restructure — and reorder still trades within a type.
+
+**One-dish ground effects (#1183)** — the four slices are built, each per content stratum and off at 0: **GROUND** (marks lean toward the pattern tile beneath them), **EDGE** (tile-edge nudge — marks ease off tile edges), **SHADOW** (soft contact shadow — marks rest on the ground beneath them), **SNAP** (palette snap — marks take the exact colours of the tile beneath them). Stills equal live. #1183 stays open as the umbrella for the rest of the one-dish vision (FX as weather, MATH as forces/tone, the rift) — those get their own slices when ordered.
+
+**Telemetry (Phase 2's signal surface)** — the activity feed's gap closure (G1–G15) landed 2026-10-12: epoch `keptAt` stamps on favorites, a 5-second activity heartbeat while the artist is active, and the per-signal instruments the voice records read. Full detail: [Telemetry & the Honest Feed](Telemetry-Honest-Feed).
+
+**Design records, not features.** The trio research set (`docs/research/` in the repo, 2026-10-12) — kc-voice/1 voice records (LOIS / Davis / the Queen, 16 states each), the governor channel, the producer-director-editor loop, DLC discovery — is design documentation. The governor channel and the 16-state surfaces are **not built**; the wiki points at the records so the designs are findable, and documents only what the code does.
+
+**Platform notes:** the iPad WebView worker verification (#1312) is still open; the WebGPU path (#1298) stays deferred until the transform-feedback path is proven. Open-issue count at this sync: 17.
