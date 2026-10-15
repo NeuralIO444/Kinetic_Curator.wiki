@@ -47,6 +47,12 @@ Organisms feature simulated metabolic drives:
 
 Reactivity is a table, not hard-wired math. `audioRoutes` (null = the default table) is project state: sanitized at one trust boundary, ≤16 routes, duplicate pairs dropped, `[]` meaning audio drives nothing, saved, undoable. The STIMULI MATRIX edits it — pick an input (sound or one of seven named log-spaced bands, Sub…Air), a target and a depth. The METER reads from a second analyser so modulation is untouched. FEEL presets (Gentle / Punchy / Violent) set DEPTH, SCALE, ALPHA, LIFE, ATTACK, DECAY, RESPONSE and SWELL in one undo step; PUNCHY is the factory reactivity. A FILE source can ship a `kc-audio-envelope/1` sidecar (`studio/audio_envelope.py`) so the same file drives the same visuals every play.
 
+## 4c. The spectral path (#1482) and trio direction (#1483)
+
+The seven bands drive amounts. The spectrum itself now drives structure. A pure analysis core (P1) extracts spectral features from the same signal the bands read; a live feed carries them into STIMULI with its own readout (P2); and marks can listen to the features directly (P3) — a layout can key off brightness or flux, not just off how loud a band is. Bands modulate. Spectrum structures. Features conduct.
+
+On top of that, trio audio direction, stage 1 (#1483): LOIS's keep-rate — how often the room keeps what she lets through — moves how soon she calls a show flat. The personas start conducting the audio, not just reacting to it. Later stages are designed, not built.
+
 ## 5. The Davis / Evolve Engine (the Director panel)
 
 The panel is now called **Director** (#830): VOICES (flagship voices, load-only, with a ✎ fork dish into MY VOICES), GENERATE (EVOLVE/STOP, favorite, new seed, sub-seed surgery, live generation progress), PERFORM (phrase-clock readout, ACCUM gestures).

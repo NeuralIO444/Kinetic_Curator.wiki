@@ -2,6 +2,7 @@
 * **The Idea**
   * [Manifesto & the Curator Engine](Philosophy-Manifesto)
   * [MLX & the Mac Studio](MLX-Curator)
+  * [Taste & the Dice](Taste-and-the-Dice)
   * [About Matt](About-Matt)
   * [First Light — Living Boot](First-Light)
 * **Architecture**
@@ -21,6 +22,7 @@
   * [Palette System](Domain-Palettes)
   * [Color Modes: FADE / WASH / INJECT](Color-Modes)
   * [Asset Studio](Asset-Studio)
+  * [Loot Folder](Loot-Folder)
   * [Audio, Life & Davis Engine](Domain-Audio-and-Davis)
   * [Telemetry & the Honest Feed](Telemetry-Honest-Feed)
 * **Development & Testing**

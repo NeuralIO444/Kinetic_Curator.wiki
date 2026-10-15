@@ -49,7 +49,11 @@ The central thesis: **the governor is the curator.** Not a safety valve — a ta
 - **One dish, four ground effects** — marks now live in the dish's world: **GROUND** (lean toward the tile beneath), **EDGE** (ease off tile edges), **SHADOW** (soft contact shadow), **SNAP** (take the tile's exact colours). Each per stratum, off at 0, stills equal live. (#1183)
 - **The honest feed, completed** — the activity feed's fifteen-signal gap closure landed: epoch `keptAt` stamps, a 5-second heartbeat while the artist is active, rolls-per-keep, undo bursts, MIDI presence (presence only), session cadence, keep trend, pass clusters, bloom returns. Measurements only — the directors still render no state the feed can't back. (See [Telemetry & the Honest Feed](Telemetry-Honest-Feed)) (#1390, #1391)
 - **Per-node uniqueness** — no two nodes in lockstep: seeded per-agent phase, drift/speed multipliers and noise seed; legacy seeds stay bit-identical. Plus diorama parallax on zTiers. (#558, #796)
-- **Taste curator** — import a Studio `taste.json`; CURATE picks with its head. (See [MLX Curator](MLX-Curator)) (#762)
+- **Taste curator** — import a Studio `taste.json`; CURATE picks with its head. The head now comes in two kinds: the linear head, and a **tree head** — an XGBoost ensemble distilled on the Studio and printed as plain trees in the same file. The dice are ordered within their family strata by score, Davis cites the splits behind a pick, and a census readout reports how far the head and the room agree. (See [Taste & the Dice](Taste-and-the-Dice)) (#762, #1579–#1581)
+- **Materials** — five mark bodies render in GL: flat, glass (translucent), plate (radial ink body), wash, stipple. The vocabulary is complete. (#1547–#1549)
+- **Look Explorer** — the instrument mines its own unvisited territory: coverage and parameter censuses as standing instruments, a stratified miner, the mined tray in DIRECTORS, persona prospecting corners with LOIS judging real renders, and a Davis variants offspring engine. The dice feeding it were repaired — starved families get their own casts, and the write path has one ranges source of truth. (#1504–#1508, #1530, #1546, #1550)
+- **Loot folder** — a local folder is a library: pick or create one in the app and KC-1 scans it. SVGs join the asset pool, palette files join the palette library, audio joins the sources. Missing files are said out loud, never silently dropped. (See [Loot Folder](Loot-Folder)) (#1479)
+- **Spectral path** — bands modulate, spectrum structures: an analysis core, a live readout in STIMULI, and marks that listen to spectral features. Trio audio direction, stage 1: LOIS's keep-rate moves how soon she calls a show flat. (#1482, #1483)
 - **Synthetic Biology & Bio-Drives** — organisms feature metabolism, fatigue, hunger-boosted cohesion, chemotaxis across a $64 \times 36$ dynamic scent field, grazer traits, and radial wing fans.
 - **Davis engine** — beat arbiter (phrase / evolve / both), phrase loops, Evolve sets, morph transitions, phrase clock, continuous LFO life.
 - **Colour authoring** — full palette reveal, slot edit / locks, harmony schemes, user palette library.
@@ -81,6 +85,8 @@ The central thesis: **the governor is the curator.** Not a safety valve — a ta
 | 🔳 **[Plenum Engine](Plenum-Engine)** | The render engine: sweep / resolve / hold / finish / light |
 | 🎚️ **[Color Modes](Color-Modes)** | FADE, WASH, INJECT — how palette changes move through the picture |
 | 🧰 **[Asset Studio](Asset-Studio)** | The SVG asset editor: merge with chamfer, live blend preview |
+| 🗂️ **[Loot Folder](Loot-Folder)** | A local folder as the library: assets, palettes and audio, scanned in place |
+| 🎲 **[Taste & the Dice](Taste-and-the-Dice)** | Two heads in one taste.json, dice that order but never gate, and Davis citing his reasons |
 | 🌅 **[First Light](First-Light)** | Living boot — the instrument wakes up playing |
 
 ---
