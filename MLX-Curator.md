@@ -40,6 +40,10 @@ There is also a census agreement readout: how far the head's ordering and the ro
 
 Honest state: the machinery is merged and verified. The first *trained* tree head still comes from a Studio run — the shipped file's old head was invalidated when recipe features moved to v4, so until that run, CURATE falls back to the rules personas and says so. The full dice-side story lives on [Taste & the Dice](Taste-and-the-Dice).
 
+## The Mind trio: first live stages (#1483)
+
+One correction to any older telling of this page's world: the Mind trio is no longer unbuilt paper. Stages 1–2 and their acceptance shipped (PRs #1783–#1785): a spectrum summary (centroid, flux, flatness) rides in the show block, LOIS judges the spectrum itself — a held or noise-wall spectrum reads flat, a moving one rides — and the trio wakes on the next bar and stops when the audio goes off. That layer is live code on the in-app side of the wall; the MLX leg above remains the offline trainer whose exports cross as data. **MegaMind** — the heavier, deferred expansion behind the same personas — stays parked, exactly as ruled.
+
 ## Loud skip, not silent pretending
 
 Until those artifacts exist, the MLX CI checks **skip loudly** — a banner says exactly what's missing and how to run the runbook. The system never pretends to pass what it hasn't measured.

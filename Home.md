@@ -53,7 +53,7 @@ The central thesis: **the governor is the curator.** Not a safety valve — a ta
 - **Materials** — five mark bodies render in GL: flat, glass (translucent), plate (radial ink body), wash, stipple. The vocabulary is complete. (#1547–#1549)
 - **Look Explorer** — the instrument mines its own unvisited territory: coverage and parameter censuses as standing instruments, a stratified miner, the mined tray in DIRECTORS, persona prospecting corners with LOIS judging real renders, and a Davis variants offspring engine. The dice feeding it were repaired — starved families get their own casts, and the write path has one ranges source of truth. (#1504–#1508, #1530, #1546, #1550)
 - **Loot folder** — a local folder is a library: pick or create one in the app and KC-1 scans it. SVGs join the asset pool, palette files join the palette library, audio joins the sources. Missing files are said out loud, never silently dropped. (See [Loot Folder](Loot-Folder)) (#1479)
-- **Spectral path** — bands modulate, spectrum structures: an analysis core, a live readout in STIMULI, and marks that listen to spectral features. Trio audio direction, stage 1: LOIS's keep-rate moves how soon she calls a show flat. (#1482, #1483)
+- **Spectral path** — bands modulate, spectrum structures: an analysis core, a live readout in STIMULI, and marks that listen to spectral features. Trio audio direction, stage 1: LOIS's keep-rate moves how soon she calls a show flat — and the trio has since grown live spectrum judgement of its own (see What's new). (#1482, #1483)
 - **Synthetic Biology & Bio-Drives** — organisms feature metabolism, fatigue, hunger-boosted cohesion, chemotaxis across a $64 \times 36$ dynamic scent field, grazer traits, and radial wing fans.
 - **Davis engine** — beat arbiter (phrase / evolve / both), phrase loops, Evolve sets, morph transitions, phrase clock, continuous LFO life.
 - **Colour authoring** — full palette reveal, slot edit / locks, harmony schemes, user palette library.
@@ -61,6 +61,26 @@ The central thesis: **the governor is the curator.** Not a safety valve — a ta
 - **Tape Pre-Flight & Hardening** — strict 4-content / 4-FX track caps; pre-flight evaluation refuses arming tracks if GPU load is >= 100% of the 60 Hz budget (`TAPE FULL`).
 - **Over 80 Headless Selfchecks** — comprehensive regression testing across placement goldens, RNG channel isolation, WASM simulation parity, diff policies, and spine-specific assertions.
 - **Tabs, settled.** CANVAS (the live stage) + six secondary tabs: BUILD (layout modes, params, strata stack) + ASSETS (pool + Studio) + STIMULI (audio-reactive) + Director (Evolve engine, formerly DAVIS) + PLAY (performance surface: Evolve chips, beat router, MORPH EVOLVE, PHRASE LOOP) + PIPELINE (capture, batch, stage output — the old OUTPUT refactored, #542). A dev-only DEV tab holds Shader Lab, X-Ray, and Gov Tune (#692). The #248 consolidation is settled (Matt, 2026-10-05): the six-tab shape is the accepted end state. See [Architecture](Architecture-Composition-Root).
+
+---
+
+## What's new — synced 2026-10-27
+
+Since the 2026-10-15 sync (~107 commits on main):
+
+- **Creatures, complete** — one seeded mirrored skeleton draws all four types (the moth, robots, L-system growths, the glitch), with Wet Lab H/L markers, a dish body, limbs grown by dish pressure, band material reaction, and ALife running underneath (bounds, dot-product facing, genome / drives / dreaming). Full story: [Creatures](Creatures). (#1634, #1657–#1662, #1688–#1691, #1694, #1723, PR #1757)
+- **The ROOM is real** — the codec that sat in the design docs is shipped: face windows over a bus transcript, generative dither faces, a story machine, and an offline-curated lore bank. Full story: [The Room](The-Room). (#1560; PRs #1727–#1730)
+- **KINETIC variety** — 64 looks × 64 voices, roll pools dealt from the whole library, and a tap that sweeps look → voice → the curator's capped nudge. The START pill tap-cycles the ceiling OFF → WEAK → MED → KOZ, with the honest deck readout beside it (49 assets / 33 looks / 19 voices at OFF; 294 library assets at WEAK; 64 + 64 at MED and KOZ). Warm taps no longer re-roll accumulation blur. (#1766; PR #1778, #1768)
+- **Mind trio, first live stages** — a spectrum summary in the show block (centroid, flux, flatness); LOIS judges the spectrum — a held or noise-wall spectrum reads flat, a moving one rides; the trio wakes on the next bar and stops when the audio goes off. MegaMind remains parked. (#1483; PRs #1783–#1785)
+- **Travel kinemes** — a FLOW transport core with leashes, PATH transports with per-stratum leashes, SURGE and parallax drift; the Queen stamps the trigger. (#1574–#1576, #1712–#1714)
+- **WEATHER dial, slice 1** — the per-content-layer dial drinks the haze of the nearest FX layer above it. (#1183; PR #1703)
+- **Three reads, a warp, a rewind** — the scale-band meter, mark-born weather, and the duel (#1627; PR #1717); STIMULI warps the previous frame with the music (#1490; PR #1722); retroactive capture saves the last few minutes after something good happens (#1367; PR #1696).
+- **Nothing is ever silently lost** — shelf persistence, taste labels, loot index, bounded logs, catch-alls; nine surfaces speak. (#1641–#1646; PRs #1697–#1702)
+- **Determinism + harness** — `Math.random` defaults dropped from the live path behind an ESLint determinism wall (PRs #1663–#1681); a CI replay gate replays a recorded take and hash-compares it in selfcheck (#1638; PR #1693); takes record their spectrum (#1534; PR #1692); device budgets judge desktop + iPad frames from the harness (#1639; PR #1695).
+- **MIDI learn** — arm a row, touch a pad or knob, bound; setup is a popup modal with a bank layer and an on-screen key legend; note/CC binds. Only the iPad BLE-MIDI path remains on #617. (PRs #1721, #1724, #1726, #1749)
+- **Housekeeping that shows** — Prettier is now the repo-wide format standard (PRs #1755–#1779), and the Tauri desktop shell took CSP hardening and fs-scope fixes (#1707; PRs #1782, #1752).
+
+Still honestly not done: the governor cost head is merged and inert (no trained model, no caller); MegaMind is designed and deferred; Syphon output shows its honest not-linked state; #1635's final phase (five real sessions + the 0.28 / 0.72 band-edge verdict) is still open — its evidence tooling landed in #1758.
 
 ---
 
@@ -87,6 +107,8 @@ The central thesis: **the governor is the curator.** Not a safety valve — a ta
 | 🧰 **[Asset Studio](Asset-Studio)** | The SVG asset editor: merge with chamfer, live blend preview |
 | 🗂️ **[Loot Folder](Loot-Folder)** | A local folder as the library: assets, palettes and audio, scanned in place |
 | 🎲 **[Taste & the Dice](Taste-and-the-Dice)** | Two heads in one taste.json, dice that order but never gate, and Davis citing his reasons |
+| 🪟 **[The Room](The-Room)** | The directors' room as a shipped codec: faces, a bus transcript, a story machine, a lore bank |
+| 🦋 **[Creatures](Creatures)** | One seeded skeleton, four body plans, dish-grown limbs, and ALife underneath |
 | 🌅 **[First Light](First-Light)** | Living boot — the instrument wakes up playing |
 
 ---
