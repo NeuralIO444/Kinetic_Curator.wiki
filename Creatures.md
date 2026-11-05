@@ -36,6 +36,20 @@ The loot landed as engine, beneath the drawings:
 - **Dreaming / consolidation** — `creatureDream`: offline consolidation, the terrarium's sleep.
 - **Policy** — `creaturePolicy`: drive-reduction choices, learned from what the room keeps.
 
+## Assembled creatures (Oct–Nov 2026, #1848)
+
+The direction changed: creatures are no longer only drawn by the skeleton system — they are **assembled**. KC-1 is an instrument, not a content library, so the WetLab builds creature records from basic asset shapes:
+
+- **The assembler (#1929)** — pick a shape, mark its ATTACH points (tap cycles plain → H → L → gone; H = head, L = limbs), and the shape becomes a creature record with a genome: FORM / LOOK / VOICE / MATERIAL / DRIVE.
+- **Citizens, not stickers (#1933)** — assembled creatures enter stages through the normal asset path, as pool tiles, and dress for the room: a stage running a different Look/Voice overrides the creature's own.
+- **The rig (#1937)** — invisible bones under the body; parts are dealt from the stage's own pool, and Lois's gait walks it. Lois's and Davis's live moods reach the rig (#1952).
+- **Breeding (#1939)** — parents are creatures or asset+Look+Voice assemblies only; a whole stage is never a parent. Discrete genes are inherited whole, never averaged; mutation runs at ~1 gene in 8, a named constant.
+- **Lineage on stage (#1948)** — kin resemble each other and breathe together: the lineage shimmer makes family visible in the picture, not just in a panel.
+
+## The Beast (#1863)
+
+A Strandbeest lives in the same system: Theo Jansen's linkage, measured as genes. The linkage solver shipped first (#1888), then the drawn beast — stamp-rendered, walking in place (#1913). The linkage became a creature rig (#1961), and **ASSEMBLE A BEAST** in the WetLab turns a beast into a pool tile like any other creature (#1963). It **roams** the dish by its own stance — pause, turn, straight, integrated as arcs, a pure function of the seed (#1964) — and its **signature curve**, the foot's one closed path per crank turn, is the family-resemblance readout: kin, cousin, or stranger by Fréchet distance (#1965).
+
 ## Honest state
 
-The creature system is **complete as specified**: skeleton S1–S8, MVP slices 1–4, citizen spawn, and the finishing pass are all merged, and the ALife set (#1734–#1738) is in the engine. What is *not* claimed: the band pair's final verdict — #1635 still waits on five real play sessions and the 0.28 / 0.72 edge call, collectible from normal play. The evidence tooling for that verdict landed separately (#1758).
+The skeleton system is **complete as specified**: S1–S8, MVP slices 1–4, citizen spawn, the finishing pass, and the ALife set (#1734–#1738) are all merged. The assembled-creature epic (#1848) has likewise shipped end to end — assembler, pool tiles, rig, breeding, lineage — and the Beast walks and roams. What is *not* claimed: the Beast's S4 feel verdict is Matt's to call (#1867 stays open for his eyes), and S5's dish writing — the roaming beast's feet writing a fading trace — is not built yet (#1868). The band pair's verdict, open when this page was last written, has since been settled on session evidence: Relax 0.28 kept, Tighten retuned to 0.52, #1635 closed.
