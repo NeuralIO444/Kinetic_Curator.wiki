@@ -2,6 +2,7 @@
 * **The Idea**
   * [Manifesto & the Curator Engine](Philosophy-Manifesto)
   * [MLX & the Mac Studio](MLX-Curator)
+  * [MegaMind — a model of your own](MegaMind)
   * [Taste & the Dice](Taste-and-the-Dice)
   * [The Room](The-Room)
   * [About Matt](About-Matt)

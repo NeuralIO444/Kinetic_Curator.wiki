@@ -68,6 +68,26 @@ The central thesis: **the governor is the curator.** Not a safety valve — a ta
 
 ---
 
+## What's new — synced 2026-11-11
+
+Since the 2026-11-04 sync (99 commits on main):
+
+- **Strata, rebuilt** — the stack is a fixed form again, in a new shape: PATTERNS/GLYPHS pinned to the bottom and locked, exactly **one** CONTENT layer, then FX, then MATH; FX stipple is real; every stratum carries a rotation (0/15/45/90). The two-content Strata Q shape is superseded. (#2038)
+- **The Canon** — one style record declared once, read by Looks, Voices, taste and the Nash Book; layouts, flocking and animation as Canon records; art-history baselines as native records — op art, Warhol, Joshua Davis, The Designers Republic, and measured baselines for the seven Look-group styles; Canon records ride the core buses so the trio sees the system through them. (#2044–#2049, #2060)
+- **RAY GUN** — the type-treatment expansion: treatment bus records, baked worn letters (TORN & XEROXED), the Ashworth mode (SWISS GRIT), a shared per-instance distortion channel (shear / melt / tear), POEM ↔ LIFE — an armed poem is terrain — and the CARSON / ASHWORTH doctrines. (#2010)
+- **FIELD, complete** — S5, the whisper register, draws the same placed field quiet (#1906); and the review loop (#2006) judges what landed: LOIS and Davis read the plate, and the ladder can shrink, shift, re-deal or cut it.
+- **DISH LIFE** — a Game-of-Life culture phase over the dish: a persistent invisible culture coupling into SCALE, FIELD glyph breathing, the pattern modes and CONTENT backgrounds, re-seeding itself from the stage under the governor's eye. (#1923)
+- **Ferrofluid, reworked** — the system is invisible: asset shapes attach to the field and *are* the fluid on stage. No rendered floor. (#2039) **Riso** joins as a pickable Look — a generative icon grammar under the overprint finish, the PATTERNS layer reading as paper texture. (#2008)
+- **WetLab, grown + KINETIC births** — the Big Lab (drawer window, icon rail, centered stage), a Genome Timeline (inspect, mutate, replace in place), a Lineage Tree, the Strand Bank as the assembler's working surface, and Simulate / Cultivate dry-runs (#2034, #1870–#1872, #2030). And a KINETIC press can now breed from what's on stage — ~1 in 8 with 3+ parents, cultivate gating the birth, the child banking only with its take (#2037). ACCUM's trail drive was ruled: fresh light **attracts** (#1838).
+- **MegaMind, complete** — the local-model line is fully shipped: S1 the Ollama link, S2 the persona wiring over kc-voice/1, S3 LOIS judging renders and describing the stage, semantic embeddings (search + the miner's novelty axis), and replay recaps told from the take's own log. Full story: [MegaMind](MegaMind). (#1525–#1529) The Mind lane beneath it closed on device proof — Apple Intelligence conducts (#2068), the mic can ask (#2072), one ask in flight per persona (#1747). Two corrections to the 2026-10-27 note below: MegaMind is no longer parked, and #1635 closed on session evidence (Relax 0.28, Tighten 0.52).
+- **Dev mode toggle** — the DEV panel (eleven tabs now, MEGAMIND among them) is reachable in release builds behind a Settings toggle: off by default, saved on the machine only, never in a project. (#2077)
+- **Motion Core, begun** — one API for kineme, creatures and beasts: P0 the motion map, P1 the contract (pose deltas, motion sources, registry, time bases), P3 table-driven kineme drivers. P2 and P4–P7 remain. (#2109)
+- **Trio + Director hardening** — a day's worth of small honest fixes: the intensity latch, expiring beat confidence, ownership that never lapses, a clock restart that strands nothing, ACCUM resetting on a new Look, and a cell cap for kc-neighbor's grid. (#2089–#2103, #2099)
+
+Still honestly not done: MegaMind's device acceptance session (Matt's, on the Studio) is the only thing between #1525–#1527 and closed; the STIMULI tuning pass (#2069) is held on Matt's verdict behind its reach diagnosis (#2075); the embeddings cache policy (#2086) waits on his ruling; Syphon still shows its honest not-linked state.
+
+---
+
 ## What's new — synced 2026-10-27
 
 Since the 2026-10-15 sync (~107 commits on main):
@@ -112,6 +132,7 @@ Still honestly not done: the governor cost head is merged and inert (no trained 
 | 🗂️ **[Loot Folder](Loot-Folder)** | A local folder as the library: assets, palettes and audio, scanned in place |
 | 🎲 **[Taste & the Dice](Taste-and-the-Dice)** | Two heads in one taste.json, dice that order but never gate, and Davis citing his reasons |
 | 🪟 **[The Room](The-Room)** | The directors' room as a shipped codec: faces, a bus transcript, a story machine, a lore bank |
+| 🧠 **[MegaMind](MegaMind)** | A local model of your own: the Ollama link, persona wiring, vision judging, embeddings, recaps |
 | 🦋 **[Creatures](Creatures)** | One seeded skeleton, four body plans, dish-grown limbs, and ALife underneath |
 | 🌅 **[First Light](First-Light)** | Living boot — the instrument wakes up playing |
 
